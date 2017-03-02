@@ -1,4 +1,4 @@
-# Kubernetes setup with Minikube and xhyve
+# Set up Kubernetes with Minikube and xhyve
 
 In this lab we are going to set up a small Kubernetes cluster on your MacOS Laptop with [Minikube](https://github.com/kubernetes/minikube) and [xhyve](https://github.com/mist64/xhyve).
 
@@ -60,4 +60,26 @@ KubeDNS is running at https://192.168.64.21:8443/api/v1/proxy/namespaces/kube-sy
 kubernetes-dashboard is running at https://192.168.64.21:8443/api/v1/proxy/namespaces/kube-system/services/kubernetes-dashboard
 
 To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+```
+
+## Start simple nginx server
+
+Let's start a simple nginx server and expose its port.
+
+```hcl
+kubectl run nginx --image=nginx --port=80
+kubectl expose deployment nginx --target-port=80 --type=NodePort
+```
+With the following commands we can get the IP address and port to open the welcome page of the nginx server:
+
+```hcl
+kubectl get svc nginx
+
+NAME      CLUSTER-IP   EXTERNAL-IP   PORT(S)        AGE
+nginx     10.0.0.121   <nodes>       80:31104/TCP   8m
+
+minikube ip
+192.168.64.21
+
+open http://192.168.64.21:31104
 ```
