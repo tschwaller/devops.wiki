@@ -36,6 +36,7 @@ Start with a stable release first, but in the command below an Alpha version is 
 
 ```hcl
 minikube start --vm-driver xhyve --kubernetes-version v1.6.0-alpha.0 --insecure-registry localhost:5000
+
 Starting local Kubernetes cluster...
 Downloading Minikube ISO
  84.07 MB / 84.07 MB [==============================================] 100.00% 0s
